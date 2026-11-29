@@ -70,3 +70,6 @@ CONFIG_LV_USE_WIN=n
 
 CONFIG_LV_BUILD_EXAMPLES=n
 
+
+# esp-ml307 EspSsl: renegotiation can cause invalid memory access
+CONFIG_MBEDTLS_SSL_RENEGOTIATION=n
