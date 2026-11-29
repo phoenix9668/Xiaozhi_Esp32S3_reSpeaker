@@ -73,6 +73,10 @@
 #define XVF3800_I2C_ADDR      0x2C
 
 // 是否有屏幕？
+// 未接 SSD1306 OLED 时设为 0，跳过初始化（避免 I2C 报错），改用 NoDisplay
+// 接了 128x64 SSD1306 (I2C 0x3C) 时改为 1
+#define XIAO_ENABLE_SSD1306_DISPLAY 0
+
 // 即使没有物理屏幕，保留定义也没坏处，只要它们使用相同的 I2C 引脚
 #define DISPLAY_SDA_PIN       GPIO_NUM_5
 #define DISPLAY_SCL_PIN       GPIO_NUM_6

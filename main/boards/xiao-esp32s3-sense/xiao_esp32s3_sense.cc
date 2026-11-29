@@ -137,8 +137,13 @@ class XIAO_ESP32S3_Sense : public WifiBoard {
     XIAO_ESP32S3_Sense() :
         boot_button_(BOOT_BUTTON_GPIO),
         user_button_(USER_BUTTON_GPIO) {
+#if XIAO_ENABLE_SSD1306_DISPLAY
         InitializeDisplayI2c();
         InitializeSsd1306Display();
+#endif
+        if (display_ == nullptr) {
+            display_ = new NoDisplay();
+        }
         InitializeButtons();
         InitializeTools();
         InitializeCamera();
